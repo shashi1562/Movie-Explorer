@@ -44,9 +44,26 @@ export const useTmdbApi = () => {
     return fetchFromTmdb('/genre/movie/list')
   }
 
+  /** What the home page shows before anyone has searched. */
+  const fetchTrending = (page = 1) => {
+    return fetchFromTmdb('/trending/movie/week', { page })
+  }
+
+  /** Browse by genre with no search term — paginated server-side, unlike filtering a page of results. */
+  const discoverByGenre = (genreId: string | number, page = 1) => {
+    return fetchFromTmdb('/discover/movie', {
+      with_genres: genreId,
+      sort_by: 'popularity.desc',
+      include_adult: false,
+      page,
+    })
+  }
+
   return {
     searchMovies,
     fetchMovieDetails,
-    fetchGenres
+    fetchGenres,
+    fetchTrending,
+    discoverByGenre
   }
 }
